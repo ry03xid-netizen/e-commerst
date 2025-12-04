@@ -1,0 +1,379 @@
+/* Reset & font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: #FFD700;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.contact-icons a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #000;
+    font-weight: 600;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    left: -250px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: white;
+    transition: 0.3s;
+    padding-top: 60px;
+    z-index: 1001;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.show {
+    left: 0;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 10px 20px;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    display: block;
+}
+
+.sidebar ul li ul.submenu {
+    display: none;
+    padding-left: 10px;
+}
+
+.sidebar-toggle {
+    cursor: pointer;
+    font-size: 24px;
+    position: fixed;
+    left: 10px;
+    top: 15px;
+    z-index: 1002;
+}
+
+/* SLIDER FIX (FULL WORKING) */
+.slider {
+    width: 100%;
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.slides {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* Produk */
+.products {
+    padding: 20px;
+}
+
+.products h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: white;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.product-card h3 {
+    margin: 10px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    flex-grow: 1;
+}
+
+.product-info {
+    margin-top: 10px;
+}
+
+.product-info p {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.buy-cart-btns {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.buy-cart-btns button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.buy-now-btn {
+    background: #FFD700;
+}
+
+.buy-now-btn:hover {
+    background: #e6c200;
+}
+
+.add-cart-btn {
+    background: #00b894;
+    color: white;
+}
+
+.add-cart-btn:hover {
+    background: #009975;
+}
+
+@media(max-width:1024px){
+    .product-grid {grid-template-columns: repeat(2,1fr);}
+}
+@media(max-width:768px){
+    .product-grid {grid-template-columns: repeat(1,1fr);}
+}
+
+/* Konsultasi */
+.consultation {
+    padding: 20px;
+    text-align: center;
+}
+
+.consultation h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.consultation input, .consultation textarea {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.consultation button {
+    padding: 10px 20px;
+    background: #00b894;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.consultation button:hover {
+    background: #009975;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow:auto;
+    background: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background: white;
+    margin: 10% auto;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.modal-option {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+#size-select, #qty-select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#buy-now-add,
+#confirm-checkout,
+#checkout-from-cart {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#buy-now-add { background: #FFD700; }
+#buy-now-add:hover { background: #e6c200; }
+
+#confirm-checkout { background: #00b894; color: white; }
+#confirm-checkout:hover { background: #009975; }
+
+#checkout-from-cart { background: #FFD700; }
+#checkout-from-cart:hover { background: #e6c200; }
+
+#payment-detail {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #333;
+    margin-top: 10px;
+}
+
+#modal-products p {
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    font-weight: 600;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #f9f9f9;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+/* Notifikasi */
+.notification{
+    position: fixed;
+    top: 10px;
+    right: 10%;
+    transform: translateX(-50%);
+    background: #00b894;
+    color: white;
+    padding: 18px 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+    display: none;
+    z-index: 9999; /* Menutupi semua termasuk keranjang & sidebar */
+    font-weight: 700;
+    font-size: 18px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.notification.show{
+    display: block;
+    opacity: 1;
+}
+
+
+/* Saat muncul */
+.notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Saat hilang */
+.notification.hide {
+    opacity: 0;
+    transform: translateX(120%);
+}
+
+
+/* Ketika muncul */
+.notification.show{
+    top: 20px;       /* turun smooth */
+    opacity: 1;      /* fade-in */
+}
+
+/* Ketika hilang */
+.notification.hide{
+    top: -80px;      /* naik ke atas */
+    opacity: 0;      /* fade-out */
+}
